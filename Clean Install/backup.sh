@@ -86,6 +86,7 @@ for f in \
     /etc/systemd/logind.conf.d/99-no-sleep.conf \
     /etc/systemd/system/disable-turbo.service \
     /etc/sysctl.d/99-sysctl.conf \
+    /etc/sysctl.d/99-ignore-linkdown-routes.conf \
     /etc/default/zramswap
 do put_etc "$f"; done
 # Only the lines added to /etc/environment (not PATH).

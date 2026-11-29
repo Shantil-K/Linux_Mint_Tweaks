@@ -19,6 +19,7 @@ Personal repository for Linux Mint customizations, scripts, and tweaks.
 - [G-Mode Fan Boost (Dell G3)](#g-mode-fan-boost-dell-g3)
 - [Battery Charge Limit](#battery-charge-limit)
 - [Linux Mint Shortcuts](#linux-mint-shortcuts)
+- [Unplugged Ethernet Route Fix](#unplugged-ethernet-route-fix)
 - [Clean Install (backup and restore everything)](#clean-install)
 
 ---
@@ -191,6 +192,19 @@ See [Battery Charge Limit](Battery%20Charge%20Limit/) for the script, manual com
 Keyboard shortcut helpers for Cinnamon. `super_switch.sh` makes one shortcut do two things: in a fullscreen window it sends `Super+S` (to show the panel/desklets), otherwise it sends `Shift+Super+Home` (to open the menu). Needs `xdotool` and X11.
 
 See [Linux Mint Shortcuts](Linux%20Mint%20Shortcuts/) for setup.
+
+---
+
+# Unplugged Ethernet Route Fix
+
+After unplugging an Ethernet cable, the router page (`192.168.0.1`) and other LAN devices can stop responding while Wi-Fi internet still works. The dead port's routes stay in the table and beat Wi-Fi's. Setting `ignore_routes_with_linkdown = 1` makes the kernel skip them.
+
+See [Unplugged Ethernet Route Fix](Unplugged%20Ethernet%20Route%20Fix/) for the explanation, manual commands and how to undo it.
+
+### Quick Start
+```bash
+./"Unplugged Ethernet Route Fix"/ignore_linkdown_routes.sh enable
+```
 
 ---
 
