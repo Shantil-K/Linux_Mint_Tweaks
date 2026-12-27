@@ -10,7 +10,7 @@ like Game Shift / Alienware Command Center does on Windows.
   drag the slider (0–100), or scroll on the icon.
 - **Command line:** `g-fan-boost set 70`, `add +10`, `add -10`, `status`.
 
-Tested on a **Dell G3 3590**, Linux Mint 22.3 (Cinnamon 6.6), kernel 7.0.
+Tested on a **Dell G3 3590**, Linux Mint 22.3 (Cinnamon 6.6) and Mint 27 (Cinnamon 6.8, Wayland), kernel 7.0.
 
 ## How the fan control works
 
@@ -64,13 +64,19 @@ The installer:
 3. Adds `/etc/sudoers.d/g-fan-boost` so your user can run **only** `g-fan-boost` without a password.
    The rule is checked with `visudo` before it's installed.
 4. Creates `~/.config/g-mode.conf` with the default levels if it doesn't exist.
-5. Adds a Cinnamon keyboard shortcut "G-Mode (fan boost)" for `XF86Launch8`.
+5. Adds a Cinnamon keyboard shortcut "G-Mode (fan boost)" for the G key (`XF86Launch8`, or `0x2c5` on Mint 27).
 6. Copies the applet to `~/.local/share/cinnamon/applets/g-mode@shantil` and adds it to the panel.
 
 ### The G key
 
 On the G3 3590 the G key is F7 without Fn. It sends `KEY_F17` (scancode `0xbb`), which X11 maps to
-`XF86Launch8`. On another model, find your key with:
+`XF86Launch8`.
+
+On Mint 27, systemd reports the same key as `KEY_PERFORMANCE` (701) instead. It has no key name, so the
+installer binds its raw keycode, `0x2c5` (701 + 8). This works on Wayland; X11 can't use keycodes above 255.
+Don't re-record the shortcut in Keyboard settings: that can clear it. Run `./install.sh` again if it does.
+
+On another model, find your key with:
 ```bash
 sudo evtest      # pick the keyboard, press the key, look for KEY_...
 xev -event keyboard | grep keysym

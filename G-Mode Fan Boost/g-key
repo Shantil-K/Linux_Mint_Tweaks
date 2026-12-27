@@ -1,5 +1,5 @@
 #!/bin/sh
-# Bound to the G key (XF86Launch8). Steps through the boost levels in
+# Bound to the G key (XF86Launch8, or keycode 0x2c5 on Mint 27). Steps through the boost levels in
 # ~/.config/g-mode.conf and shows a notification.
 # Fan speed = Dell's automatic curve + boost level (0 = automatic only).
 CONF="$HOME/.config/g-mode.conf"

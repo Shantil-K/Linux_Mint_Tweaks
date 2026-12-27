@@ -2,14 +2,14 @@
 # Install G-Mode Fan Boost: the g-fan-boost command, the G key shortcut and the Cinnamon applet.
 # Needs a Dell G-series laptop whose kernel exposes alienware_wmi fan boost (kernel 6.15+).
 #
-#   ./install.sh                 install everything (G key = XF86Launch8)
+#   ./install.sh                 install everything (finds the G key itself)
 #   ./install.sh --key F12       bind a different key (any Cinnamon key name)
 #   ./install.sh --no-key        skip the keyboard shortcut
 #   ./install.sh --no-applet     skip the panel applet
 set -euo pipefail
 cd "$(dirname "$0")"
 
-KEY="XF86Launch8"; DO_KEY=1; DO_APPLET=1
+KEY=""; DO_KEY=1; DO_APPLET=1
 while [ $# -gt 0 ]; do
     case "$1" in
         --key) KEY="$2"; shift ;;
@@ -19,6 +19,17 @@ while [ $# -gt 0 ]; do
     esac
     shift
 done
+
+# Newer systemd (Mint 27) reports the G key as KEY_PERFORMANCE, which has no key name,
+# so bind its raw keycode: 701 + 8 = 0x2c5. This needs Wayland (X11 stops at keycode 255).
+# Older systems report F17 = XF86Launch8.
+if [ -z "$KEY" ]; then
+    KEY="XF86Launch8"
+    if udevadm info --export-db | grep -E '^E: KEYBOARD_KEY_68=!?performance' >/dev/null; then
+        if [ "${XDG_SESSION_TYPE:-}" = wayland ]; then KEY="0x2c5"
+        else echo "Note: this system reports the G key as KEY_PERFORMANCE, which X11 can't bind. See README."; fi
+    fi
+fi
 
 # 1. Check the hardware interface.
 H=""
@@ -82,6 +93,10 @@ if [ "$DO_KEY" = 1 ] && command -v gsettings >/dev/null; then
             new="${list%]}, '$slot']"
         fi
         gsettings set $base custom-list "$new"
+    else
+        # Cinnamon only re-reads shortcuts when the list changes.
+        gsettings set $base custom-list "${list%]}, '__dummy__']"; sleep 1
+        gsettings set $base custom-list "$list"
     fi
     echo "Keyboard shortcut $slot: $KEY runs g-key"
 fi
