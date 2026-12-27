@@ -9,7 +9,7 @@ The app has three tabs: **Tweaks**, **Accent** and **Preview**.
 Each item is a checkbox:
 
 - **Title bar buttons fill the corners**: 32px title bars, and the close/minimize/maximize hover highlight reaches the window's top and right edges, with sharp (unstretched) icons. This works both for apps that draw their own title bar and for title bars drawn by Cinnamon.
-- **Accent colour instead of Windows blue**: selections, sliders, switches, progress bars and links use the colour from the Accent tab.
+- **Accent colour instead of Windows blue**: selections, sliders, switches, progress bars and links use the colour from the Accent tab. So do the selection rectangle and selected items in Nemo and on the desktop, which are grey in the original theme.
 - **Dark checkboxes, radio buttons and switches**: no white controls. Checkboxes and radio buttons get a dark background, grey border and an accent tick/dot; switches are grey when off; the selection-mode bar uses the accent instead of light grey.
 - **Grey buttons**: plain buttons get a lighter grey so they stand out from the window.
 - **Flat title bar icon buttons**: no border box around icon buttons like the ⋮ menu in title bars.

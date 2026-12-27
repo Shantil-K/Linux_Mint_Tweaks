@@ -282,6 +282,28 @@ CSS_NEMO_DISK = """
   -NemoPlacesTreeView-disk-full-bg-color: #202020; }
 """
 
+CSS_NEMO_SELECTION = """
+/* Nemo and the desktop: selected items in the accent colour, not grey. */
+.nemo-window .view:selected,
+.nemo-window .view:selected:focus,
+.nemo-window .view:selected:backdrop,
+.nemo-window .content-view.view:selected,
+.nemo-window iconview:selected,
+.nemo-window iconview:selected:focus,
+.nemo-window iconview:selected:backdrop,
+.nemo-window treeview.view:selected,
+.nemo-window treeview.view:selected:focus,
+.nemo-window treeview.view:selected:backdrop,
+.nemo-window .nemo-window-pane widget.entry:selected,
+.nemo-window .nemo-window-pane widget.entry:selected:focus,
+.nemo-desktop.view:selected,
+.nemo-desktop.view:selected:focus,
+.nemo-desktop.view:selected:backdrop,
+.nemo-desktop.nemo-canvas-item:selected {
+  color: @ACCENT_TEXT@;
+  background-color: @ACCENT@; }
+"""
+
 # (key, label, description, default)
 OPTIONS = [
     ("titlebar", "Title bar buttons fill the corners",
@@ -407,7 +429,15 @@ def recolor_accent(theme, accent, log):
             return m.group(0)
         return "%s(%d, %d, %d" % (m.group(1), *to_accent(r, g, b))
 
+    def rubberband(m):
+        # The selection rectangle is a fixed grey in the original theme.
+        rule = re.sub(r"(border(?:-color)?:[^;]*)#(?:4D4D4D|454545)\b",
+                      lambda b: b.group(1) + accent, m.group(0), flags=re.I)
+        return re.sub(r"rgba\(77, 77, 77, ",
+                      "rgba(%d, %d, %d, " % hex2rgb(accent), rule)
+
     def extras(css):
+        css = re.sub(r"[^{}]*rubberband[^{}]*\{[^{}]*\}", rubberband, css)
         # Progress bars and full level bars use a fixed Windows green;
         # switch them to the accent too (but keep the "success" colour).
         css = re.sub(r"(?im)^(?!\s*@define-color).*#06B025.*$",
@@ -555,6 +585,8 @@ def apply(theme, opts, accent=DEFAULT_ACCENT, log=print):
     if opts.get("checkbox"):
         dark_checkboxes(theme, accent, log)
     css = CSS_NEMO_DISK
+    if opts.get("accent"):
+        css += CSS_NEMO_SELECTION
     if opts.get("greybuttons"):
         css += CSS_GREY_BUTTONS
     if opts.get("titlebar"):
