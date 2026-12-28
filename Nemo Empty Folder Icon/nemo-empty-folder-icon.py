@@ -4,7 +4,8 @@
 # looks full. This makes a copy of the current folder icon without the
 # sheet and sets it as the custom icon of empty folders (the same way the
 # folder-colour menu sets icons). When something is added, the custom icon
-# is removed again. Folders you've given your own icon are left alone.
+# is removed again. Folders coloured with the folder-colour menu keep their
+# colour, with or without the sheet. Other icons you've chosen are left alone.
 
 import hashlib
 import os
@@ -18,6 +19,8 @@ from gi.repository import GLib, GObject, Gio, Gtk, Nemo
 CUSTOM_ICON = "metadata::custom-icon"
 # Remembers which custom icon we set, so we never touch one the user chose.
 OURS = "metadata::empty-folder-icon"
+# The colour the user chose for a folder we now show without its sheet.
+CHOSEN = "metadata::empty-folder-chosen-icon"
 CACHE_DIR = os.path.join(GLib.get_user_cache_dir(), "nemo-empty-folder-icon")
 # The white sheet inside Papirus folder icons.
 SHEET = re.compile(r'<rect style="fill:#e4e4e4"[^>]*/>\s*')
@@ -42,16 +45,21 @@ def refresh(path):
 
 class EmptyFolderIcon(GObject.GObject, Nemo.InfoProvider, Nemo.NameAndDescProvider):
     def __init__(self):
-        self._source = None
-        self._uri = None
+        self._cache = {}  # icon file -> URI of its copy without the sheet
 
-    def empty_icon_uri(self):
-        """file:// URI of the current folder icon without its sheet, or None."""
-        info = Gtk.IconTheme.get_default().lookup_icon("folder", 64, 0)
-        source = info.get_filename() if info else None
-        if source == self._source:
-            return self._uri
-        self._source, self._uri = source, None
+    def empty_icon_uri(self, chosen=None):
+        """file:// URI of an icon without its sheet, or None. The icon is the one
+        the user chose, or else the current folder icon."""
+        if chosen:
+            source = Gio.File.new_for_uri(chosen).get_path()
+        else:
+            info = Gtk.IconTheme.get_default().lookup_icon("folder", 64, 0)
+            source = info.get_filename() if info else None
+        if source not in self._cache:
+            self._cache[source] = self.make_empty_icon(source)
+        return self._cache[source]
+
+    def make_empty_icon(self, source):
         if not source or not source.endswith(".svg"):
             return None
         try:
@@ -68,8 +76,7 @@ class EmptyFolderIcon(GObject.GObject, Nemo.InfoProvider, Nemo.NameAndDescProvid
             with open(target + ".tmp", "w", encoding="utf-8") as f:
                 f.write(empty)
             os.replace(target + ".tmp", target)
-        self._uri = GLib.filename_to_uri(target, None)
-        return self._uri
+        return GLib.filename_to_uri(target, None)
 
     def update_file_info(self, file):
         if file.get_uri_scheme() != "file" or not file.is_directory():
@@ -80,24 +87,28 @@ class EmptyFolderIcon(GObject.GObject, Nemo.InfoProvider, Nemo.NameAndDescProvid
         if empty is None:
             return
         try:
-            info = location.query_info(CUSTOM_ICON + "," + OURS, 0, None)
+            info = location.query_info(",".join((CUSTOM_ICON, OURS, CHOSEN)), 0, None)
         except GLib.Error:
             return
         custom = info.get_attribute_string(CUSTOM_ICON)
         ours = info.get_attribute_string(OURS)
-        if custom and custom != ours:
-            return  # the user's own icon
+        if not custom:
+            chosen = None  # never coloured, or put back to normal
+        elif custom == ours:
+            chosen = info.get_attribute_string(CHOSEN)
+        else:
+            chosen = custom  # the user's own icon
 
-        want = self.empty_icon_uri() if empty else None
+        bare = self.empty_icon_uri(chosen) if empty else None
+        want = bare or chosen
         if want == custom:
             return
         try:
-            if want:
-                location.set_attribute_string(CUSTOM_ICON, want, 0, None)
-                location.set_attribute_string(OURS, want, 0, None)
-            else:
-                location.set_attribute(CUSTOM_ICON, Gio.FileAttributeType.INVALID, 0, 0, None)
-                location.set_attribute(OURS, Gio.FileAttributeType.INVALID, 0, 0, None)
+            for key, value in ((CUSTOM_ICON, want), (OURS, bare), (CHOSEN, chosen if bare else None)):
+                if value:
+                    location.set_attribute_string(key, value, 0, None)
+                else:
+                    location.set_attribute(key, Gio.FileAttributeType.INVALID, 0, 0, None)
         except GLib.Error:
             return
         refresh(path)

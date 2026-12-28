@@ -20,16 +20,21 @@ for top in sys.argv[1:]:
         for d in dirs + ([] if root != top else ["."]):
             f = Gio.File.new_for_path(os.path.join(root, d))
             try:
-                i = f.query_info("metadata::custom-icon,metadata::empty-folder-icon", 0, None)
+                i = f.query_info("metadata::custom-icon,metadata::empty-folder-icon,metadata::empty-folder-chosen-icon", 0, None)
             except Exception:
                 continue
             ours = i.get_attribute_string("metadata::empty-folder-icon")
             if not ours:
                 continue
             if i.get_attribute_string("metadata::custom-icon") == ours:
-                f.set_attribute("metadata::custom-icon", Gio.FileAttributeType.INVALID, 0, 0, None)
+                chosen = i.get_attribute_string("metadata::empty-folder-chosen-icon")
+                if chosen:  # give back the colour the user picked
+                    f.set_attribute_string("metadata::custom-icon", chosen, 0, None)
+                else:
+                    f.set_attribute("metadata::custom-icon", Gio.FileAttributeType.INVALID, 0, 0, None)
                 n += 1
             f.set_attribute("metadata::empty-folder-icon", Gio.FileAttributeType.INVALID, 0, 0, None)
+            f.set_attribute("metadata::empty-folder-chosen-icon", Gio.FileAttributeType.INVALID, 0, 0, None)
 print(f"Removed the empty folder icon from {n} folders.")
 PY
     echo "Uninstalled. Restart Nemo (nemo -q) to finish."

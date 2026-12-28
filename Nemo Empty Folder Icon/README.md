@@ -7,7 +7,7 @@ Papirus' folder icon has a white sheet of paper inside, so in Nemo every folder 
 - For each local folder Nemo shows, the extension checks whether it's empty (hidden files count as content).
 - Empty folders get a custom icon: a copy of your current `folder` icon with the sheet removed, saved in `~/.cache/nemo-empty-folder-icon/`. It follows your Papirus folder colour (e.g. after `papirus-folders -C yellow`).
 - As soon as something is added, the custom icon is removed again.
-- Folders you've coloured yourself (right-click → folder colour) are left alone.
+- Folders you've coloured yourself (right-click → folder colour) keep their colour, and lose the sheet while they're empty. Other custom icons are left alone.
 - Only works with Papirus-style icon themes; with other themes it does nothing.
 
 ## Install
