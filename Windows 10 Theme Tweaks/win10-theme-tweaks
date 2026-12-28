@@ -97,6 +97,7 @@ def accent_tokens(accent):
         "@ACCENT_ACTIVE@": shade(accent, -0.06),
         "@ACCENT_BAR@": shade(accent, -0.06),
         "@ACCENT_TEXT@": text_on(accent),
+        "@ACCENT_BANNER@": shade(accent, 0.08),
         "@ACCENT_LINK@": shade(accent, 0.14),
         "@ACCENT_DIM@": mix(accent, "#202020", 0.55),
     }
@@ -354,14 +355,120 @@ button, entry, spinbutton, menubutton > button, tab, popover > contents, row, .c
 list.boxed-list, list.boxed-list > row, dropdown > button, toast { border-radius: 0; }
 """
 
+CSS_ADWAITA_CONTROLS = """
+/* Controls: the same sizes, borders and colours as in the GTK 3 theme. */
+button, menubutton > button, dropdown > button, combobox > button, buttoncontent > box > label { font-weight: normal; }
+button {
+  min-height: 16px; min-width: 16px; padding: 3px; border: 1px solid #3C3C3C; border-radius: 0;
+  color: #FFFFFF; background-color: #333333; }
+button:hover { border-color: #5A5A5A; background-color: #404040; }
+button:active, button:checked { border-color: #5A5A5A; background-color: #4D4D4D; }
+button:disabled { color: #8C8C8C; border-color: #2A2A2A; background-color: #262626; filter: none; }
+button.text-button, button.image-button, menubutton.image-button > button { min-width: 16px; padding: 3px; }
+button.pill, menubutton.pill > button { padding: 3px 12px; border-radius: 0; }
+button.circular, menubutton.circular > button { min-width: 16px; min-height: 16px; border-radius: 0; }
+button.flat, menubutton.flat > button, headerbar button, windowcontrols > button, tabbar button, popover button,
+splitbutton > button, spinbutton > button { border-color: transparent; }
+button.flat { background-color: transparent; }
+button.flat:hover { background-color: rgba(255, 255, 255, 0.1); }
+button.flat:active, button.flat:checked { background-color: rgba(255, 255, 255, 0.2); }
+button.suggested-action { color: @ACCENT_TEXT@; border-color: @ACCENT@; background-color: @ACCENT@; }
+button.suggested-action:hover { border-color: @ACCENT_HOVER@; background-color: @ACCENT_HOVER@; background-image: none; }
+button.suggested-action:active { border-color: @ACCENT_ACTIVE@; background-color: @ACCENT_ACTIVE@; background-image: none; }
+button.destructive-action { color: #FAE6E6; border-color: #D63333; background-color: #CC0000; }
+button.destructive-action:hover { border-color: #DB4D4D; background-color: #D63333; }
+button.destructive-action:active { border-color: #DB4D4D; background-color: #D11A1A; }
+button.suggested-action:disabled, button.destructive-action:disabled {
+  color: #8C8C8C; border-color: #2E2E2E; background-color: #2E2E2E; }
+.linked:not(.vertical) > button:not(:last-child) { border-right-width: 0; }
+.linked > button { box-shadow: none; }
+splitbutton, menubutton.suggested-action, menubutton.opaque { border-radius: 0; }
+dropdown > button, combobox > button { min-height: 22px; padding: 3px 5px; }
+
+entry, spinbutton {
+  min-height: 24px; padding: 0 3px; border: 1px solid #333333; border-radius: 0;
+  color: #FFFFFF; background-color: #202020; }
+entry:focus-within, spinbutton:focus-within { border-color: @ACCENT@; outline: none; }
+entry:disabled, spinbutton:disabled { color: #8C8C8C; border-color: #212121; background-color: #212121; filter: none; }
+entry.flat, row entry, row spinbutton { border-color: transparent; }
+spinbutton:not(.vertical) { min-height: 30px; padding-right: 0; }
+spinbutton:not(.vertical) > button { min-width: 22px; margin: 0; padding: 0; border: none; border-left: 1px solid #333333; background-color: #333333; }
+
+checkbutton { border-radius: 0; }
+check, radio {
+  min-height: 11px; min-width: 11px; padding: 0; margin: 0 1px; -gtk-icon-size: 11px;
+  border: 1px solid #8C8C8C; box-shadow: none; background-color: #202020; }
+check { border-radius: 0; }
+check:not(:checked):not(:indeterminate):hover, radio:not(:checked):not(:indeterminate):hover,
+check:checked:hover, check:indeterminate:hover, radio:checked:hover, radio:indeterminate:hover {
+  border-color: #CECECE; box-shadow: none; background-image: none; }
+check:not(:checked):not(:indeterminate):active, radio:not(:checked):not(:indeterminate):active,
+check:checked, check:indeterminate, radio:checked, radio:indeterminate {
+  color: @ACCENT@; background-color: #202020; box-shadow: none; }
+check:checked:active, check:indeterminate:active, radio:checked:active, radio:indeterminate:active { background-image: none; }
+
+switch {
+  min-width: 42px; min-height: 18px; padding: 0; border: 3px solid #8C8C8C; border-radius: 16px;
+  background-color: transparent; background-image: none; }
+switch:hover { border-color: #CECECE; background-color: transparent; background-image: none; }
+switch:checked, switch:checked:hover { border-color: @ACCENT@; background-color: @ACCENT@; background-image: none; }
+switch:disabled { filter: none; border-color: #4D4D4D; }
+switch:checked:disabled { border-color: @ACCENT_DIM@; background-color: @ACCENT_DIM@; }
+switch > slider {
+  min-width: 12px; min-height: 12px; margin: 3px 4px; box-shadow: none; outline: none; background-color: #A0A0A0; }
+switch:hover > slider { background-color: #CECECE; }
+switch:checked > slider, switch:checked:hover > slider { background-color: #202020; }
+switch:disabled > slider { background-color: #3A3A3A; }
+switch:checked:disabled > slider { background-color: #252525; }
+
+scale > trough { min-height: 4px; border: 1px solid #333333; border-radius: 0; background-color: rgba(255, 255, 255, 0.1); }
+scale.vertical > trough { min-height: 0; min-width: 4px; }
+scale > trough > fill, scale > trough > highlight { border-radius: 0; background-color: transparent; }
+scale.horizontal > trough > slider {
+  min-width: 11px; min-height: 19px; margin: -6px 0 -9px 0; border-radius: 0; box-shadow: none; outline: none;
+  background-color: transparent; background-image: url("../gtk-3.20/assets/slider-horiz.png");
+  background-size: 11px 19px; background-position: center; background-repeat: no-repeat; }
+scale.horizontal > trough > slider:hover { background-image: url("../gtk-3.20/assets/slider-horiz-hover.png"); }
+scale.horizontal > trough > slider:disabled { background-image: url("../gtk-3.20/assets/slider-horiz-insensitive.png"); }
+
+progressbar > trough { border: 1px solid #2B2B2B; border-radius: 0; background-color: rgba(255, 255, 255, 0.1); }
+progressbar > trough > progress, progressbar.horizontal > trough > progress, progressbar.horizontal > trough > progress.left,
+progressbar.horizontal > trough > progress.right { border-radius: 0; background-color: @ACCENT@; }
+progressbar.horizontal > trough, progressbar.horizontal > trough > progress { min-height: 14px; }
+progressbar.vertical > trough, progressbar.vertical > trough > progress { min-width: 14px; }
+progressbar.osd > trough, progressbar.osd > trough > progress { min-height: 2px; border: none; }
+levelbar > trough, levelbar > trough > block { border-radius: 0; }
+levelbar.horizontal > trough > block { min-height: 4px; }
+levelbar > trough > block.empty { background-color: rgba(0, 0, 0, 0.1); }
+
+notebook > header.top { padding: 2px 0 0 0; border: none; box-shadow: inset 0 -1px #333333; background-color: #191919; }
+notebook > header.top > tabs { margin: 0; }
+notebook > header.top > tabs > tab {
+  min-height: 18px; padding: 5px 20px; margin: 2px 0 0 0; border: 1px solid #333333; border-left-width: 0;
+  border-radius: 0; font-weight: normal; color: #BABABA; background-color: #181818; background-image: none;
+  box-shadow: none; outline: none; }
+notebook > header.top > tabs > tab:first-child { border-left-width: 1px; }
+notebook > header.top > tabs > tab:hover { background-color: #4D4D4D; box-shadow: none; }
+notebook > header.top > tabs > tab:checked, notebook > header.top > tabs > tab:checked:hover {
+  margin-top: 0; padding-top: 6px; padding-bottom: 7px; border-bottom-width: 0; color: #FFFFFF;
+  background-color: #202020; box-shadow: none; }
+notebook > stack { background-color: #202020; }
+
+listview > row, list > row { border-radius: 0; }
+row:selected, listview > row:selected { color: #FFFFFF; background-color: #4D4D4D; background-image: none; }
+row:selected:hover, listview > row:selected:hover { background-color: #4F4F4F; }
+headerbar.selection-mode { color: @ACCENT_TEXT@; background-color: @ACCENT_BAR@; }
+banner > revealer > widget { color: @ACCENT_TEXT@; background-color: @ACCENT_BANNER@; }
+"""
+
 CSS_ADWAITA_TITLEBAR = """
 /* Title bar: 32px and a line, the same as GTK 3 windows. The :not(.w1)... parts match
    everything; they only make these rules stronger than Mint's. */
 @BAR@ { min-height: 32px; padding: 0; border-bottom: 1px solid #333333; box-shadow: none; }
 @BAR@ > windowhandle > box { padding: 0; }
-@BAR@ > windowhandle > box > widget > box { border-spacing: 2px; margin: 0; }
-@BAR@ > windowhandle > box > widget > box.start { margin-left: 4px; }
-@BAR@ button { min-height: 20px; min-width: 20px; padding: 3px 5px; margin: 3px 0; }
+@BAR@ > windowhandle > box > widget > box { border-spacing: 6px; margin: 0; }
+@BAR@ > windowhandle > box > widget > box.start { margin-left: 8px; }
+@BAR@ button { min-height: 16px; min-width: 16px; padding: 3px; margin: 4px 0; }
 @BAR@ menubutton, @BAR@ splitbutton { margin: 0; }
 
 /* Window buttons: the GTK 3 theme's own icons, 44x32px, 6px apart. */
@@ -641,13 +748,13 @@ def adwaita_style(theme, accent, titlebar, log):
         log("This Linux Mint version can't theme libadwaita apps; skipped.")
         return
     icons = os.path.join("..", os.path.relpath(os.path.dirname(gtk3_css(theme)), theme), "assets")
-    css = CSS_ADWAITA
+    css = CSS_ADWAITA + CSS_ADWAITA_CONTROLS
     if titlebar:
         # These :not() parts match everything. They make the rules stronger than Mint's.
         bar = "headerbar" + "".join(f":not(.w{i})" for i in range(1, 5))
         button = "button" + "".join(f":not(.w{i})" for i in range(1, 7))
-        css += (CSS_ADWAITA_TITLEBAR.replace("@BAR@", bar).replace("@BUTTON@", button)
-                .replace("../gtk-3.20/assets", icons))
+        css += CSS_ADWAITA_TITLEBAR.replace("@BAR@", bar).replace("@BUTTON@", button)
+    css = css.replace("../gtk-3.20/assets", icons)
     for d in dirs:
         out = os.path.join(theme, d)
         os.makedirs(out, exist_ok=True)
@@ -1077,7 +1184,7 @@ def preview_gtk4():
         scroll = Gtk.ScrolledWindow(child=cols, vexpand=True)
 
         title = "Theme preview: GTK4 + libadwaita"
-        hb = Adw.HeaderBar(title_widget=Gtk.Label(label=title))
+        hb = Adw.HeaderBar(title_widget=Gtk.Label(label=title, css_classes=["title"]))
         hb.pack_start(btn("Open"))
         hb.pack_end(Gtk.MenuButton(icon_name="open-menu-symbolic"))
         hb.pack_end(btn("Save", "suggested-action"))

@@ -17,7 +17,7 @@ Each item is a checkbox:
 - **Solid focus outline**: a solid white outline instead of the dashed one, so you can see which button you're on when using Tab or the arrow keys. GTK only shows it after you use the keyboard.
 
 The disk usage bars in the Nemo sidebar (under *Computer* / file system) are always made Windows green.
-- **Newer apps (libadwaita)**: on Linux Mint 27, apps like Stremio and the terminal get the same colours, square corners, 32px title bar and window buttons as everything else. The original theme has no style for them, so they normally get a default look. This does nothing on older Mint versions, which can't theme these apps.
+- **Newer apps (libadwaita)**: on Linux Mint 27, apps like Stremio and the terminal get the same colours, buttons, switches, checkboxes, tabs, title bar and window buttons as GTK3 apps. The original theme has no style for them, so they normally get a default look. This does nothing on older Mint versions, which can't theme these apps.
 - **Use this theme in every app**: sets `GTK_THEME` in `~/.profile` and `~/.config/environment.d/` so apps that switch to the GNOME look in dark mode (like the screenshot app) still use this theme. Takes effect after logging out and back in. It's off by default on Linux Mint 27, because it breaks the layout of libadwaita apps there.
 - **Restart Cinnamon after applying**: needed for title bars drawn by Cinnamon (e.g. Terminal, kitty) to update. Open windows stay open. Skipped on Wayland, where a restart would close your apps: log out and back in instead.
 
