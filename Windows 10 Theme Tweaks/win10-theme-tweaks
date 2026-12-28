@@ -360,6 +360,10 @@ CSS_NEMO_SELECTION = """
 .nemo-desktop.nemo-canvas-item:selected {
   color: @ACCENT_TEXT@;
   background-color: @ACCENT@; }
+/* Nemo's built-in desktop style overrides the rule above, but takes its highlight from
+   these shared colours. */
+@define-color theme_selected_bg_color @ACCENT@;
+@define-color theme_selected_fg_color @ACCENT_TEXT@;
 """
 
 # Newer apps (GTK4 + libadwaita, e.g. Stremio and the Mint 27 terminal). Linux Mint 27
