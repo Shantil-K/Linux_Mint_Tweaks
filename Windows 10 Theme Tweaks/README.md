@@ -17,8 +17,9 @@ Each item is a checkbox:
 - **Solid focus outline**: a solid white outline instead of the dashed one, so you can see which button you're on when using Tab or the arrow keys. GTK only shows it after you use the keyboard.
 
 The disk usage bars in the Nemo sidebar (under *Computer* / file system) are always made Windows green.
-- **Use this theme in every app**: sets `GTK_THEME` in `~/.profile` and `~/.config/environment.d/` so apps that switch to the GNOME look in dark mode (like the screenshot app) still use this theme. Takes effect after logging out and back in.
-- **Restart Cinnamon after applying**: needed for title bars drawn by Cinnamon (e.g. Terminal, kitty) to update. Open windows stay open.
+- **Newer apps (libadwaita)**: on Linux Mint 27, apps like Stremio and the terminal get the same colours, square corners, 32px title bar and window buttons as everything else. The original theme has no style for them, so they normally get a default look. This does nothing on older Mint versions, which can't theme these apps.
+- **Use this theme in every app**: sets `GTK_THEME` in `~/.profile` and `~/.config/environment.d/` so apps that switch to the GNOME look in dark mode (like the screenshot app) still use this theme. Takes effect after logging out and back in. It's off by default on Linux Mint 27, because it breaks the layout of libadwaita apps there.
+- **Restart Cinnamon after applying**: needed for title bars drawn by Cinnamon (e.g. Terminal, kitty) to update. Open windows stay open. Skipped on Wayland, where a restart would close your apps: log out and back in instead.
 
 ## Accent
 
@@ -40,7 +41,7 @@ The first time you press **Apply**, the app saves an untouched copy of the theme
 
 ## Requirements
 
-- Linux Mint (tested on 22.3, Cinnamon 6.6)
+- Linux Mint (tested on 22.3 with Cinnamon 6.6, and 27 with Cinnamon 6.8 on Wayland)
 - The Windows-10-Dark theme in `~/.themes/Windows-10-Dark`
 - `python3-gi` and `python3-pil` (both installed by default on Mint)
 
