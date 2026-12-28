@@ -1095,6 +1095,9 @@ def preview_gtk4():
 
 def launch_preview(kind, theme_name):
     env = dict(os.environ, GTK_THEME=theme_name)
+    if kind == "gtk4" and adwaita_dirs():
+        # On Mint 27 GTK_THEME turns off the libadwaita style that real apps use.
+        env.pop("GTK_THEME")
     subprocess.Popen([sys.executable, os.path.abspath(__file__), "--preview", kind],
                      env=env, start_new_session=True)
 
