@@ -50,6 +50,8 @@ Customize Papirus folder icon colors systemwide (e.g. to yellow) using `papirus-
 
 See the [Papirus Folder Color guide and script](Papirus%20Folder%20Color/) for full details and automation.
 
+It also brings back Nemo's [right-click folder colour menu](Papirus%20Folder%20Color/#colour-single-folders-from-the-right-click-menu), which Mint only offers for its own icons.
+
 ### Quick Command (Set to Yellow)
 ```bash
 for theme in Papirus Papirus-Dark Papirus-Light; do

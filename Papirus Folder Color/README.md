@@ -59,6 +59,21 @@ papirus-folders -l
 
 ---
 
+## Colour Single Folders From the Right-Click Menu
+
+Mint's right-click folder colour menu only supports the Mint-L, Mint-X and Mint-Y icons, so it disappears when you switch to Papirus. This Nemo extension brings it back with Papirus' own 18 colours:
+
+```bash
+./install_right_click_menu.sh
+nemo -q
+```
+
+Right-click a folder and pick a colour. The bin icon puts the folder back to normal. Documents, Music and similar folders keep their symbols. It needs no root access; remove it with `./install_right_click_menu.sh --uninstall`.
+
+It works together with [Nemo Empty Folder Icon](../Nemo%20Empty%20Folder%20Icon/): coloured folders keep their colour when they're empty.
+
+---
+
 ## Hack the Theme Directories (Permanent Fix for Small Zoom Levels)
 
 If you want to use the smallest zoom level (66% or 33%) in Nemo and insist on colored icons instead of Papirus's default monochrome 16x16 assets:
