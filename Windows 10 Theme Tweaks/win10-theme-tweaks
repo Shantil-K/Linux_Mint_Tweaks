@@ -294,12 +294,40 @@ headerbar button.suggested-action:disabled {
 """
 
 CSS_NO_FOCUS = """
-/* Solid focus outline instead of the dashed one, like Windows 10.
-   GTK only draws it after you use the keyboard (Tab or arrow keys). */
+/* Solid focus outline along the edge instead of the dashed one, in a light shade of
+   the accent colour. GTK only draws it after you use the keyboard (Tab or arrow keys). */
 * {
   outline-style: solid;
   outline-width: 2px;
-  outline-color: #FFFFFF; }
+  outline-offset: -2px;
+  outline-color: @ACCENT_LINK@; }
+/* On accent-coloured things the accent wouldn't show, so use their text colour. */
+button.suggested-action, button.destructive-action, switch:checked,
+.view:selected, .view:selected:focus, iconview:selected, iconview:selected:focus {
+  outline-color: @ACCENT_TEXT@; }
+infobar.info button, headerbar.selection-mode button, toolbar.selection-mode button {
+  outline-color: @BAR_TEXT@; }
+/* GTK 3 outlines a switch's dot, not the whole switch: make that a round ring. */
+switch slider {
+  outline-offset: 0;
+  -gtk-outline-radius: 100%; }
+switch:checked slider {
+  outline-color: @ACCENT_TEXT@; }
+/* Text boxes have no outline in GTK 3, so colour their border. */
+entry:focus, spinbutton:focus {
+  border-color: @ACCENT_LINK@; }
+"""
+
+CSS_ADWAITA_FOCUS = """
+/* Focus outline: the same as in GTK 3 apps. */
+button:focus:focus-visible, checkbutton:focus:focus-visible, switch:focus:focus-visible,
+entry:focus-within, spinbutton:focus-within, row:focus:focus-visible, link:focus:focus-visible,
+menubutton > button:focus:focus-visible, dropdown > button:focus:focus-visible,
+notebook:focus:focus-visible > header > tabs > tab:checked {
+  outline-style: solid; outline-width: 2px; outline-offset: -2px; outline-color: @ACCENT_LINK@; }
+button.suggested-action:focus:focus-visible, button.destructive-action:focus:focus-visible,
+switch:checked:focus:focus-visible { outline-color: @ACCENT_TEXT@; }
+headerbar.selection-mode button:focus:focus-visible { outline-color: @BAR_TEXT@; }
 """
 
 CSS_NEMO_DISK = """
@@ -551,7 +579,7 @@ OPTIONS = [
     ("accentbutton", "Accent-coloured main buttons",
      "Main action buttons such as \"Take Screenshot\"", True),
     ("nofocus", "Solid focus outline",
-     "A white outline instead of the dashed one shows the button you're on with the keyboard", True),
+     "An outline in the accent colour instead of the dashed one shows the button you're on with the keyboard", True),
     ("adwaita", "Newer apps (libadwaita)",
      "Linux Mint 27: apps like Stremio and the terminal use this theme's colours and title bar", True),
     ("force", "Use this theme in every app",
@@ -771,7 +799,7 @@ def dark_checkboxes(theme, accent, log):
     log(f"Redrew {n} checkbox and radio images.")
 
 
-def adwaita_style(theme, accent, titlebar, log):
+def adwaita_style(theme, accent, titlebar, focus, log):
     """Add a style for libadwaita apps, built on Mint-Y-Dark's."""
     dirs = adwaita_dirs()
     if not dirs:
@@ -779,6 +807,8 @@ def adwaita_style(theme, accent, titlebar, log):
         return
     icons = os.path.join("..", os.path.relpath(os.path.dirname(gtk3_css(theme)), theme), "assets")
     css = CSS_ADWAITA + CSS_ADWAITA_CONTROLS
+    if focus:
+        css += CSS_ADWAITA_FOCUS
     if titlebar:
         # These :not() parts match everything. They make the rules stronger than Mint's.
         bar = "headerbar" + "".join(f":not(.w{i})" for i in range(1, 5))
@@ -866,7 +896,7 @@ def apply(theme, opts, accent=DEFAULT_ACCENT, log=print):
         log("Added style tweaks.")
     if opts.get("adwaita"):
         adwaita_style(theme, accent if opts.get("accent") else "#0078D7",
-                      opts.get("titlebar"), log)
+                      opts.get("titlebar"), opts.get("nofocus"), log)
     open(os.path.join(theme, MARKER), "w").write(
         accent + " " + " ".join(k for k, v in opts.items() if v) + "\n")
 

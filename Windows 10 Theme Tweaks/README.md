@@ -14,7 +14,7 @@ Each item is a checkbox:
 - **Grey buttons**: plain buttons get a lighter grey so they stand out from the window.
 - **Flat title bar icon buttons**: no border box around icon buttons like the ⋮ menu in title bars.
 - **Accent-coloured main buttons**: main action buttons like "Take Screenshot".
-- **Solid focus outline**: a solid white outline instead of the dashed one, so you can see which button you're on when using Tab or the arrow keys. GTK only shows it after you use the keyboard.
+- **Solid focus outline**: a solid outline in a light shade of your accent colour instead of the dashed one, so you can see which button you're on when using Tab or the arrow keys. GTK only shows it after you use the keyboard.
 
 The disk usage bars in the Nemo sidebar (under *Computer* / file system) are always made Windows green.
 - **Newer apps (libadwaita)**: on Linux Mint 27, apps like Stremio and the terminal get the same colours, buttons, switches, checkboxes, tabs, title bar and window buttons as GTK3 apps. The original theme has no style for them, so they normally get a default look. This does nothing on older Mint versions, which can't theme these apps.
