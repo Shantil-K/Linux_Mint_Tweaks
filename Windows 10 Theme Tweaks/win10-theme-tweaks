@@ -90,14 +90,31 @@ def text_on(hexcol):
     return "#1A1A1A" if lum > 0.6 else "#FFFFFF"
 
 
+def contrast(a, b):
+    """How well two colours can be told apart (1 to 21; 4.5 is readable text)."""
+    def lum(h):
+        v = [c / 255 for c in hex2rgb(h)]
+        v = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in v]
+        return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]
+    a, b = lum(a), lum(b)
+    return (max(a, b) + 0.05) / (min(a, b) + 0.05)
+
+
+def text_on_bar(hexcol):
+    """Dark grey or white text for message and selection bars, whichever is clearer."""
+    return max("#333333", "#FFFFFF", key=lambda t: contrast(t, hexcol))
+
+
 def accent_tokens(accent):
     return {
         "@ACCENT@": accent,
         "@ACCENT_HOVER@": shade(accent, 0.06),
         "@ACCENT_ACTIVE@": shade(accent, -0.06),
-        "@ACCENT_BAR@": shade(accent, -0.06),
+        "@ACCENT_BAR@": shade(accent, 0.08),
+        "@BAR_TEXT@": text_on_bar(shade(accent, 0.08)),
+        # Buttons on those bars: lighter under dark text, darker under white text.
+        "@BAR_BUTTON@": "255, 255, 255" if text_on_bar(shade(accent, 0.08)) != "#FFFFFF" else "0, 0, 0",
         "@ACCENT_TEXT@": text_on(accent),
-        "@ACCENT_BANNER@": shade(accent, 0.08),
         "@ACCENT_LINK@": shade(accent, 0.14),
         "@ACCENT_DIM@": mix(accent, "#202020", 0.55),
     }
@@ -220,19 +237,29 @@ switch:disabled slider {
 /* Selection mode bar: accent colour instead of light grey. */
 headerbar.selection-mode, toolbar.selection-mode,
 headerbar.selection-mode:backdrop, toolbar.selection-mode:backdrop {
-  color: @ACCENT_TEXT@;
+  color: @BAR_TEXT@;
   border-color: @ACCENT_BAR@;
   background-color: @ACCENT_BAR@; }
 headerbar.selection-mode button:not(.flat):not(.suggested-action):not(.destructive-action),
 toolbar.selection-mode button:not(.flat):not(.suggested-action):not(.destructive-action) {
-  color: @ACCENT_TEXT@;
+  color: @BAR_TEXT@;
   border-color: transparent;
-  background-color: rgba(0, 0, 0, 0.2);
+  background-color: rgba(@BAR_BUTTON@, 0.25);
   background-image: none;
   box-shadow: none; }
 headerbar.selection-mode button:not(.flat):not(.suggested-action):not(.destructive-action):hover,
 toolbar.selection-mode button:not(.flat):not(.suggested-action):not(.destructive-action):hover {
-  background-color: rgba(0, 0, 0, 0.35); }
+  background-color: rgba(@BAR_BUTTON@, 0.4); }
+
+/* Message bars: text that's readable on the accent colour. */
+infobar.info, infobar.info:backdrop,
+infobar.info label, infobar.info:backdrop label,
+infobar.info > revealer > box, infobar.info:backdrop > revealer > box,
+infobar.info button.close, infobar.info:backdrop button.close {
+  color: @BAR_TEXT@; }
+infobar.info, infobar.info:backdrop,
+infobar.info > revealer > box, infobar.info:backdrop > revealer > box {
+  background-color: @ACCENT_BAR@; }
 
 /* Window background when there's no compositor: dark, not white. */
 .solid-csd decoration {
@@ -457,8 +484,11 @@ notebook > stack { background-color: #202020; }
 listview > row, list > row { border-radius: 0; }
 row:selected, listview > row:selected { color: #FFFFFF; background-color: #4D4D4D; background-image: none; }
 row:selected:hover, listview > row:selected:hover { background-color: #4F4F4F; }
-headerbar.selection-mode { color: @ACCENT_TEXT@; background-color: @ACCENT_BAR@; }
-banner > revealer > widget { color: @ACCENT_TEXT@; background-color: @ACCENT_BANNER@; }
+headerbar.selection-mode, headerbar.selection-mode label { color: @BAR_TEXT@; }
+headerbar.selection-mode { background-color: @ACCENT_BAR@; }
+headerbar.selection-mode button { color: @BAR_TEXT@; background-color: rgba(@BAR_BUTTON@, 0.25); }
+headerbar.selection-mode button:hover { background-color: rgba(@BAR_BUTTON@, 0.4); }
+banner > revealer > widget { color: @BAR_TEXT@; background-color: @ACCENT_BAR@; }
 """
 
 CSS_ADWAITA_TITLEBAR = """
