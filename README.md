@@ -20,7 +20,7 @@ Personal repository for Linux Mint customizations, scripts, and tweaks.
 - [Battery Charge Limit](#battery-charge-limit)
 - [Linux Mint Shortcuts](#linux-mint-shortcuts)
 - [Unplugged Ethernet Route Fix](#unplugged-ethernet-route-fix)
-- [Stremio for libmpv2 (automatic builds)](Stremio%20libmpv2/)
+- [Stremio for libmpv2 (separate repo)](https://github.com/Shantil-K/stremio-libmpv2)
 - [Clean Install (backup and restore everything)](#clean-install)
 
 ---
