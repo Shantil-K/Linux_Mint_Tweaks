@@ -111,6 +111,10 @@ def accent_tokens(accent):
         "@ACCENT_HOVER@": shade(accent, 0.06),
         "@ACCENT_ACTIVE@": shade(accent, -0.06),
         "@ACCENT_BAR@": shade(accent, 0.08),
+        # Selected files: what 80% accent looks like on the dark window background,
+        # because that's how Nemo draws selected icons on the desktop.
+        "@ACCENT_SELECTED@": "#%02X%02X%02X" % tuple(
+            round(c * 0.8 + 0x19 * 0.2) for c in hex2rgb(accent)),
         "@BAR_TEXT@": text_on_bar(shade(accent, 0.08)),
         # Buttons on those bars: lighter under dark text, darker under white text.
         "@BAR_BUTTON@": "255, 255, 255" if text_on_bar(shade(accent, 0.08)) != "#FFFFFF" else "0, 0, 0",
@@ -359,7 +363,7 @@ CSS_NEMO_SELECTION = """
 .nemo-desktop.view:selected:backdrop,
 .nemo-desktop.nemo-canvas-item:selected {
   color: @ACCENT_TEXT@;
-  background-color: @ACCENT@; }
+  background-color: @ACCENT_SELECTED@; }
 /* Nemo's built-in desktop style overrides the rule above, but takes its highlight from
    these shared colours. */
 @define-color theme_selected_bg_color @ACCENT@;
