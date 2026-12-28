@@ -15,6 +15,7 @@ Personal repository for Linux Mint customizations, scripts, and tweaks.
 - [Windows Alternative Programs](Windows%20Alternative%20Programs/)
 - [Windows 10 Theme Tweaks](#windows-10-theme-tweaks)
 - [KDE Connect Dark Theme and Icons](KDE%20Connect%20Dark%20Theme/)
+- [Terminal: velocitty and Powerlevel10k](Terminal%20%28velocitty%20%2B%20Powerlevel10k%29/)
 - [Fingerprint Reader (Goodix 53xc)](#fingerprint-reader-goodix-53xc)
 - [GRUB "Linux Mint" Entry That Follows Kernel Updates](#grub-linux-mint-entry-that-follows-kernel-updates)
 - [G-Mode Fan Boost (Dell G3)](#g-mode-fan-boost-dell-g3)
