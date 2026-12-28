@@ -951,7 +951,7 @@ def preview_gtk4():
     import gi
     gi.require_version("Gtk", "4.0")
     gi.require_version("Adw", "1")
-    from gi.repository import Gtk, Adw
+    from gi.repository import Gio, Gtk, Adw
 
     def vbox(spacing=8):
         return Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=spacing)
@@ -1088,7 +1088,9 @@ def preview_gtk4():
         win.set_default_size(1000, 760)
         win.present()
 
-    app = Adw.Application(application_id="org.win10tweaks.Preview4")
+    # Not unique: a new preview must not open inside an old one with the old theme.
+    app = Adw.Application(application_id="org.win10tweaks.Preview4",
+                          flags=Gio.ApplicationFlags.NON_UNIQUE)
     app.connect("activate", build)
     app.run([])
 
