@@ -18,6 +18,7 @@ Each item is a checkbox:
 
 The disk usage bars in the Nemo sidebar (under *Computer* / file system) are always made Windows green.
 - **Newer apps (libadwaita)**: on Linux Mint 27, apps like Stremio and the terminal get the same colours, buttons, switches, checkboxes, tabs, title bar and window buttons as GTK3 apps. The original theme has no style for them, so they normally get a default look. This does nothing on older Mint versions, which can't theme these apps.
+- **Disks and Passwords and Keys**: these two switch themselves to the GNOME look. This adds a small launcher for each in `~/.local/bin` (and a D-Bus service, which the menu uses) that keeps them on your system theme.
 - **Use this theme in every app**: sets `GTK_THEME` in `~/.profile` and `~/.config/environment.d/` so apps that switch to the GNOME look in dark mode (like the screenshot app) still use this theme. Takes effect after logging out and back in. It's off by default on Linux Mint 27, because it breaks the layout of libadwaita apps there.
 - **Restart Cinnamon after applying**: needed for title bars drawn by Cinnamon (e.g. Terminal, kitty) to update. Open windows stay open. Skipped on Wayland, where a restart would close your apps: log out and back in instead.
 
@@ -37,7 +38,7 @@ Opens a window with every kind of button and control (buttons, checkboxes, radio
 
 The first time you press **Apply**, the app saves an untouched copy of the theme in `~/.local/share/win10-theme-tweaks/`. Every Apply restores that copy and then applies the ticked options, so applying again is safe. If the theme is reinstalled or updated, the next Apply saves the new version as the original.
 
-**Restore original** puts the plain theme back and removes the `GTK_THEME` setting.
+**Restore original** puts the plain theme back and removes the `GTK_THEME` setting and the launchers.
 
 ## Requirements
 
@@ -46,6 +47,8 @@ The first time you press **Apply**, the app saves an untouched copy of the theme
 - `python3-gi` and `python3-pil` (both installed by default on Mint)
 
 ## Install
+
+To set up everything at once, including the theme itself and Papirus icons, use [Theme Setup](../Theme%20Setup/). To install only this app:
 
 ```bash
 ./install.sh

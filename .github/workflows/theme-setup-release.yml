@@ -1,0 +1,25 @@
+name: Release Theme Setup
+on:
+  push:
+    tags: ['theme-setup-v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point the script at this release
+        run: |
+          mkdir out
+          sed "s|^REF=main .*|REF=$GITHUB_REF_NAME|" "Theme Setup/theme-setup.sh" > out/theme-setup.sh
+          grep -qx "REF=$GITHUB_REF_NAME" out/theme-setup.sh
+          bash -n out/theme-setup.sh
+          cd out && sha256sum theme-setup.sh > SHA256SUMS
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" out/theme-setup.sh out/SHA256SUMS \
+            --title "Theme Setup ${GITHUB_REF_NAME#theme-setup-}" \
+            --notes-file "Theme Setup/RELEASE_NOTES.md"

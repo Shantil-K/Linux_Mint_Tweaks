@@ -13,6 +13,7 @@ Personal repository for Linux Mint customizations, scripts, and tweaks.
 - [Panel Configurations](Panel/)
 - [Text Extractor](Text%20Extractor/)
 - [Windows Alternative Programs](Windows%20Alternative%20Programs/)
+- [Theme Setup: the whole dark look in one script](Theme%20Setup/)
 - [Windows 10 Theme Tweaks](#windows-10-theme-tweaks)
 - [KDE Connect Dark Theme and Icons](KDE%20Connect%20Dark%20Theme/)
 - [Taskbar Line Thickness](Taskbar%20Line%20Thickness/)
