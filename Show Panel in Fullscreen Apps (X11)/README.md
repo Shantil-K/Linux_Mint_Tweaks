@@ -1,8 +1,6 @@
-# Linux Mint Shortcuts
+# Show Panel in Fullscreen Apps (X11)
 
-Keyboard shortcut helpers for Cinnamon.
-
-## super_switch.sh: show the panel in fullscreen apps
+A keyboard shortcut (`super_switch.sh`) that brings up the panel or menu while an app is fullscreen. It needs an X11 session and doesn't work on Wayland.
 
 In a fullscreen window (a game, a video, a browser in F11 mode), pressing Super doesn't bring up the
 panel or the menu. `super_switch.sh` checks whether the active window is fullscreen and presses a
