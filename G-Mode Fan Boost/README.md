@@ -45,7 +45,8 @@ The firmware also resets it to 0 whenever its thermal mode changes.
   ```
 - **Kernel 6.15 or newer.** Kernel 6.14 has `alienware_wmi` but no fan boost.
   On Mint 22, the HWE kernel (`linux-generic-hwe-24.04`) is new enough.
-  If `uname -r` still shows an old kernel after updating, see [GRUB Linux Mint Entry](../GRUB%20Linux%20Mint%20Entry/).
+  If `uname -r` still shows an old kernel after updating, your boot entry may be
+  stuck on one kernel, which happens to entries copied in Grub Customizer. Pick the normal entry in the boot menu instead.
 - **Boost range 0–100.** The G3 3590 firmware rejects anything above 100 with an I/O error,
   even though other Alienware models accept 0–255. The scripts clamp every value to 0–100.
 

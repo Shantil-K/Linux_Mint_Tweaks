@@ -1,0 +1,11 @@
+#!/bin/sh
+# Shows "Linux Mint" instead of "Ubuntu" in the boot menu.
+# Runs GRUB's own 10_linux and changes only the names, so the entries always
+# follow kernel updates.
+out=$(sh "$(dirname "$0")/10_linux") || exit 1
+printf '%s\n' "$out" | sed -E \
+    -e "/^[[:space:]]*(menuentry|submenu) /{
+        s/'Ubuntu/'Linux Mint/
+        s/ for Ubuntu'/ for Linux Mint'/
+        s/--class ubuntu /--class linuxmint --class ubuntu /
+    }"

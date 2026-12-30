@@ -42,7 +42,7 @@
             "title": "Behavior",
             "keys": [
                 "group-apps",
-                "scroll-behavior",
+                "list-scroll-behavior",
                 "left-click-action",
                 "middle-click-action",
                 "show-all-workspaces",
@@ -65,8 +65,10 @@
             "keys": [
                 "title-display",
                 "launcher-animation-effect",
-                "number-display",
-                "enable-app-button-dragging"
+                "enable-window-count-badges",
+                "enable-notification-badges",
+                "enable-app-button-dragging",
+                "enable-click-to-slide"
             ]
         },
         "thumbnailsSection": {
@@ -99,7 +101,6 @@
             "title": "",
             "keys": [
                 "show-recent",
-                "autostart-menu-item",
                 "monitor-move-all-windows"
             ]
         }
@@ -110,16 +111,17 @@
         "description": "Group windows by application",
         "value": true
     },
-    "scroll-behavior": {
+    "list-scroll-behavior": {
         "type": "combobox",
-        "default": 1,
+        "default": 4,
         "description": "Mouse wheel scroll action",
         "options": {
             "None": 1,
             "Cycle apps": 2,
-            "Cycle windows": 3
+            "Cycle windows": 3,
+            "Slide app list": 4
         },
-        "value": 1
+        "value": 4
     },
     "left-click-action": {
         "type": "combobox",
@@ -210,10 +212,18 @@
         },
         "value": 3
     },
-    "number-display": {
+    "enable-window-count-badges": {
         "type": "checkbox",
         "default": true,
-        "description": "Show window count numbers",
+        "description": "Show window count badges",
+        "tooltip": "Indicate on the panel the number of open windows an application has",
+        "value": true
+    },
+    "enable-notification-badges": {
+        "type": "checkbox",
+        "default": true,
+        "description": "Show notification badges",
+        "tooltip": "Indicate on the panel when an application has notifications",
         "value": true
     },
     "enable-app-button-dragging": {
@@ -221,6 +231,13 @@
         "default": true,
         "description": "Enable app button dragging",
         "value": true
+    },
+    "enable-click-to-slide": {
+        "type": "checkbox",
+        "default": false,
+        "description": "Enable click to slide when slide buttons are visible",
+        "tooltip": "When enabled, clicking the slide buttons at either end of the app list will scroll the list in that direction. When disabled, the list will scroll when the mouse pointer hovers over the slide buttons.",
+        "value": false
     },
     "thumbnail-scroll-behavior": {
         "type": "checkbox",
@@ -244,7 +261,7 @@
         "type": "checkbox",
         "default": false,
         "description": "Enable vertical thumbnails",
-        "value": false
+        "value": true
     },
     "sort-thumbnails": {
         "type": "checkbox",
@@ -274,7 +291,7 @@
             "250 ms": 250,
             "500 ms": 500
         },
-        "value": 250
+        "value": 50
     },
     "thumbnail-size": {
         "type": "combobox",
@@ -336,12 +353,6 @@
         "description": "Show recent items",
         "value": true
     },
-    "autostart-menu-item": {
-        "type": "checkbox",
-        "default": false,
-        "description": "Show autostart option",
-        "value": false
-    },
     "monitor-move-all-windows": {
         "type": "checkbox",
         "default": true,
@@ -354,19 +365,13 @@
         "default": [
             "nemo.desktop",
             "firefox.desktop",
-            "org.gnome.Terminal.desktop"
+            "org.x.velocitty.desktop"
         ],
         "value": [
             "nemo.desktop",
-            "firefox.desktop",
-            "com.gexperts.Tilix.desktop",
-            "mintinstall.desktop",
-            "google-chrome.desktop",
-            "virt-manager.desktop",
-            "transmission-gtk.desktop",
-            "smartcode-stremio.desktop",
-            "chrome-hnpfjngllnobngcgfapefoaidbinmjnm-Default.desktop"
+            "org.x.velocitty.desktop",
+            "waterfox.desktop"
         ]
     },
-    "__md5__": "b7d0a7558cf87c22c50195c9d408485f"
+    "__md5__": "360b53788c3618ab15566303ede98eab"
 }

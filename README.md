@@ -7,18 +7,15 @@ Personal repository for Linux Mint customizations, scripts, and tweaks.
 - [Fix NTFS Partition Nemo Action](#fix-ntfs-partition-nemo-action)
 - [Papirus Folder Color](#papirus-folder-color)
 - [Nemo Empty Folder Icon](Nemo%20Empty%20Folder%20Icon/)
-- [H.264 Video Playback Codecs](#h264-video-playback-codecs)
-- [Package Dependencies Report](#package-dependencies-report)
 - [Panel Configurations](Panel/)
 - [Text Extractor](Text%20Extractor/)
-- [Windows Alternative Programs](Windows%20Alternative%20Programs/)
 - [Theme Setup: the whole dark look in one script](Theme%20Setup/)
 - [Windows 10 Theme Tweaks](#windows-10-theme-tweaks)
 - [KDE Connect Dark Theme and Icons](KDE%20Connect%20Dark%20Theme/)
 - [Taskbar Line Thickness](Taskbar%20Line%20Thickness/)
 - [Terminal: velocitty and Powerlevel10k](Terminal%20%28velocitty%20%2B%20Powerlevel10k%29/)
 - [Fingerprint Reader (Goodix 53xc)](#fingerprint-reader-goodix-53xc)
-- [GRUB "Linux Mint" Entry That Follows Kernel Updates](#grub-linux-mint-entry-that-follows-kernel-updates)
+- ["Linux Mint" in the Boot Menu](GRUB%20Linux%20Mint%20Entry/)
 - [G-Mode Fan Boost (Dell G3)](#g-mode-fan-boost-dell-g3)
 - [Battery Charge Limit](#battery-charge-limit)
 - [Show Panel in Fullscreen Apps (X11)](#show-panel-in-fullscreen-apps-x11)
@@ -78,32 +75,6 @@ nemo -q
 
 ---
 
-# H.264 Video Playback Codecs
-
-If you want H.264 video playback support (or experience playback issues with MP4/H.264 videos in media players or browsers), run:
-
-```bash
-sudo apt update && sudo apt install libavcodec-extra60 ffmpeg
-```
-
-See [Media Codecs](Media%20Codecs/) for more info or the helper script.
-
----
-
-# Package Dependencies Report
-
-Export forward and reverse dependency trees for all manually installed packages on your system.
-
-See [Package Dependencies](Package%20Dependencies/) for prerequisites and the complete script.
-
-### Quick Start
-```bash
-sudo apt update && sudo apt install -y apt-rdepends
-./"Package Dependencies"/export_dependencies.sh
-```
-
----
-
 # Windows 10 Theme Tweaks
 
 A small app that fixes the Windows-10-Dark GTK theme's title bar buttons (so the close button's red highlight fills the corner) and gives the theme an accent colour of your choice (any Mint accent or a custom colour), dark checkboxes, radio buttons and switches, grey buttons, and accent-coloured main buttons. It also has preview windows showing every control for each kind of Mint app (GTK3, libhandy, GTK4/libadwaita).
@@ -131,16 +102,15 @@ fprintd-enroll -f right-index-finger
 
 ---
 
-# GRUB "Linux Mint" Entry That Follows Kernel Updates
+# "Linux Mint" in the Boot Menu
 
-If you renamed the "Ubuntu" boot entry to "Linux Mint" with Grub Customizer, the copied entry has the kernel version hard-coded, so kernel updates install but never get booted. This points the entry at the `/boot/vmlinuz` and `/boot/initrd.img` symlinks so it always boots the newest kernel and keeps the name.
+Mint's boot menu calls it "Ubuntu". This changes the text to "Linux Mint" without touching how it boots, and new kernels keep working.
 
-See [GRUB Linux Mint Entry](GRUB%20Linux%20Mint%20Entry/) for how to check, the fix, and how to undo it.
+See [GRUB Linux Mint Entry](GRUB%20Linux%20Mint%20Entry/) for how it works and how to undo it.
 
 ### Quick Start
 ```bash
-uname -r; readlink /boot/vmlinuz           # different versions = pinned
-cd "GRUB Linux Mint Entry" && ./fix_custom_entry_kernel.sh
+cd "GRUB Linux Mint Entry" && ./install.sh
 ```
 
 ---
