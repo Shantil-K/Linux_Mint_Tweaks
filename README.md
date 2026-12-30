@@ -21,7 +21,6 @@ Personal repository for Linux Mint customizations, scripts, and tweaks.
 - [Show Panel in Fullscreen Apps (X11)](#show-panel-in-fullscreen-apps-x11)
 - [Unplugged Ethernet Route Fix](#unplugged-ethernet-route-fix)
 - [Stremio for libmpv2 (separate repo)](https://github.com/Shantil-K/stremio-libmpv2)
-- [Clean Install (backup and restore everything)](#clean-install)
 
 ---
 
@@ -160,20 +159,4 @@ See [Unplugged Ethernet Route Fix](Unplugged%20Ethernet%20Route%20Fix/) for the 
 ### Quick Start
 ```bash
 ./"Unplugged Ethernet Route Fix"/ignore_linkdown_routes.sh enable
-```
-
----
-
-# Clean Install
-
-Back up this whole setup and put it back on a fresh Linux Mint, LMDE or newer Mint: apps and repositories, Cinnamon panels, applets, shortcuts and themes, kitty and zsh, Helium settings, the GRUB menu, `/etc` tweaks, and this repo's fingerprint and G-Mode installers. Secrets (SSH keys, browser logins, Wi-Fi passwords, tokens) go into a separate private archive that is never committed.
-
-See [Clean Install](Clean%20Install/) for the install-time partition choices and every step.
-
-### Quick Start
-```bash
-# old system
-cd "Clean Install" && ./backup.sh        # copy ~/mint-private-backup-<date>.tar to a USB drive
-# new system
-cd "Clean Install" && ./restore.sh --private /media/$USER/<usb>/mint-private-backup-<date>.tar
 ```
