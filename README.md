@@ -9,7 +9,6 @@ Personal repository for Linux Mint customizations, scripts, and tweaks.
 - [Nemo Empty Folder Icon](Nemo%20Empty%20Folder%20Icon/)
 - [H.264 Video Playback Codecs](#h264-video-playback-codecs)
 - [Package Dependencies Report](#package-dependencies-report)
-- [Firefox Touchpad Zoom & Smooth Scrolling (X11)](#firefox-touchpad-zoom--smooth-scrolling-x11)
 - [Panel Configurations](Panel/)
 - [Text Extractor](Text%20Extractor/)
 - [Windows Alternative Programs](Windows%20Alternative%20Programs/)
@@ -115,26 +114,6 @@ See [Windows 10 Theme Tweaks](Windows%2010%20Theme%20Tweaks/) for details.
 ```bash
 cd "Windows 10 Theme Tweaks" && ./install.sh
 ```
-
----
-
-# Firefox Touchpad Zoom & Smooth Scrolling (X11)
-
-Enables pinch-to-zoom gestures, smooth kinetic scrolling, and touchscreen gestures in Firefox, Waterfox, and other Gecko browsers on X11. Needs two things: `MOZ_USE_XINPUT2=1` set systemwide, and the **libinput** touchpad driver (the older synaptics driver can't send pinch gestures to apps).
-
-See [Firefox Zoom (X11)](Firefox%20Zoom%20(X11)/) for the helper script, driver check and verification instructions.
-
-### Quick Commands (Systemwide)
-```bash
-# 1. Environment variable
-grep -qxF 'MOZ_USE_XINPUT2=1' /etc/environment || echo 'MOZ_USE_XINPUT2=1' | sudo tee -a /etc/environment
-
-# 2. libinput driver for touchpads (instead of synaptics)
-sudo apt install xserver-xorg-input-libinput
-sudo mkdir -p /etc/X11/xorg.conf.d
-printf 'Section "InputClass"\n    Identifier "touchpad libinput override"\n    MatchIsTouchpad "on"\n    MatchDevicePath "/dev/input/event*"\n    Driver "libinput"\n    Option "Tapping" "on"\nEndSection\n' | sudo tee /etc/X11/xorg.conf.d/90-touchpad-libinput.conf
-```
-*(Log out and log back in for changes to take effect across all application menus and launchers).*
 
 ---
 
